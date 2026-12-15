@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IS 201 — Technology and Society Ethics Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body x-data="onePagerApp()" @scroll.window="handleScroll()">
+
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" :style="`width: ${scrollPercent}%`"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="top-nav" aria-label="Primary one-page navigation">
+    <div class="nav-inner">
+      <a href="#page-1" class="brand-link" @click="activePage = 'page-1'">
+        <span class="brand-mark">IS 201</span>
+        <span class="brand-title">Final Project</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Jump to page section">
+        <a href="#page-1" class="nav-pill" :class="{ active: activePage === 'page-1' }" @click="activePage = 'page-1'">1 · Home</a>
+        <a href="#page-2" class="nav-pill" :class="{ active: activePage === 'page-2' }" @click="activePage = 'page-2'">2 · Simulator</a>
+        <a href="#page-3" class="nav-pill" :class="{ active: activePage === 'page-3' }" @click="activePage = 'page-3'">3 · How It Works</a>
+        <a href="#page-4" class="nav-pill" :class="{ active: activePage === 'page-4' }" @click="activePage = 'page-4'">4 · References &amp; AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="one-pager-main">
+    <!-- =====================================================================
+         PAGE 1 — LIGHT EDITORIAL HERO + DARK GROUP NAMES PLACEHOLDER CARD
+    ====================================================================== -->
+    <section id="page-1" class="page-section light-band hero-section" aria-labelledby="page-1-heading">
+      <div class="section-container">
+        <div class="section-meta-bar">
+          <span class="page-chip">PAGE 1 OF 4 · HOME</span>
+          <span class="palette-dots" aria-label="Active palette swatches">
+            <span class="dot" style="background:#211F32" title="#211F32"></span>
+            <span class="dot" style="background:#2A6482" title="#2A6482"></span>
+            <span class="dot" style="background:#C2E7E4" title="#C2E7E4"></span>
+            <span class="dot" style="background:#E6F4F3" title="#E6F4F3"></span>
+            <span class="dot" style="background:#FAFBFB" title="#FAFBFB"></span>
+          </span>
+        </div>
+
+        <div class="hero-bento">
+          <div class="hero-main-card">
+            <div>
+              <p class="eyebrow">IS 201 · TECHNOLOGY &amp; SOCIETY FINAL PROJECT</p>
+              <h1 id="page-1-heading">Content Moderation &amp; <span class="gradient-text">AI Governance</span> Simulator</h1>
+              <p class="hero-lead">
+                An interactive one-page policy lab investigating how AI detection accuracy, governance models, creator accountability, enforcement mechanisms, data retention, content types, and fact-checking shape privacy, trust, sustainability, speech, and data quality.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#page-2" class="btn-dark" @click="activePage = 'page-2'">Launch Simulator →</a>
+                <a href="#page-3" class="btn-teal-outline" @click="activePage = 'page-3'">Explore Rules &amp; Logic</a>
+              </div>
+            </div>
+
+            <div class="hero-kpis">
+              <div class="kpi-tile">
+                <span class="kpi-num">7</span>
+                <span class="kpi-label">Policy Decisions</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-num">5</span>
+                <span class="kpi-label">Consequence Indicators</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-num">11</span>
+                <span class="kpi-label">Research Interactions</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- High-Contrast Dark Card for Group & Member Names Placeholder -->
+          <aside class="dark-bento-card names-card" aria-label="Group members and names placeholder">
+            <div class="dark-card-head">
+              <div>
+                <span class="dark-kicker">TEAM ROSTER PLACEHOLDER</span>
+                <h2>GROUP &amp; MEMBER NAMES</h2>
+              </div>
+              <button type="button" class="dark-action-btn" @click="editingNames = !editingNames" x-text="editingNames ? 'Save' : 'Edit'"></button>
+            </div>
+
+            <template x-if="!editingNames">
+              <div class="names-view">
+                <div class="roster-meta">
+                  <span><strong>Group:</strong> <span x-text="teamInfo.groupName"></span></span>
+                  <span><strong>Section:</strong> <span x-text="teamInfo.courseSection"></span></span>
+                </div>
+                <ul class="roster-list">
+                  <template x-for="(member, i) in teamInfo.members" :key="i">
+                    <li>
+                      <span class="roster-bullet"></span>
+                      <div>
+                        <strong x-text="member.name"></strong>
+                        <small x-text="member.role"></small>
+                      </div>
+                    </li>
+                  </template>
+                </ul>
+                <p class="dark-note">Click <strong>Edit</strong> to type your group &amp; member names live, or edit <code>teamInfo</code> in <code>app.js</code>.</p>
+              </div>
+            </template>
+
+            <template x-if="editingNames">
+              <div class="roster-form">
+                <label class="dark-label">Group Name
+                  <input type="text" class="dark-input" x-model="teamInfo.groupName" />
+                </label>
+                <label class="dark-label">Course / Section
+                  <input type="text" class="dark-input" x-model="teamInfo.courseSection" />
+                </label>
+                <template x-for="(member, i) in teamInfo.members" :key="i">
+                  <div class="roster-edit-grid">
+                    <input type="text" class="dark-input" placeholder="Member Name" x-model="member.name" />
+                    <input type="text" class="dark-input" placeholder="Role / Task" x-model="member.role" />
+                  </div>
+                </template>
+              </div>
+            </template>
+          </aside>
+        </div>
+
+        <div class="feature-strip">
+          <div class="feature-box">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Governance &amp; Accuracy</h3>
+              <p>Test high vs. low AI accuracy, legal/platform/government rules, and creator accountability.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Enforcement &amp; Retention</h3>
+              <p>Compare Purgatory, Shadow Ban, and Removal/Ban alongside short- vs. long-term retention.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Content &amp; Fact-Checking</h3>
+              <p>Evaluate factual, user-misinformation, and AI-generated content under varied verification efforts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 2 — DARK STAGE SIMULATOR + LIGHT INDICATOR & INSIGHT CARDS
+    ====================================================================== -->
+    <section id="page-2" class="page-section dark-band simulator-section" aria-labelledby="page-2-heading">
+      <div class="section-container">
+        <div class="section-meta-bar dark-meta">
+          <span class="page-chip dark-chip">PAGE 2 OF 4 · INTERACTIVE SIMULATOR</span>
+          <span class="preset-row" aria-label="Quick scenario presets">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-btn" @click="applyPreset('balanced')">Balanced Purgatory</button>
+            <button type="button" class="preset-btn" @click="applyPreset('privacyFirst')">Privacy &amp; Minimalism</button>
+            <button type="button" class="preset-btn" @click="applyPreset('uncheckedDrift')">Unchecked Drift Risk</button>
+          </span>
+        </div>
+
+        <h2 id="page-2-heading" class="section-title on-dark">Simulate Policy Decisions &amp; <span class="gradient-text-light">System Trade-Offs</span></h2>
+        <p class="section-subtitle on-dark-muted">
+          Toggle any of the 7 variables to watch the 5 consequence indicators (baseline 50, range 0–100) and live policy explanation respond immediately.
+        </p>
+
+        <div class="simulator-grid">
+          <!-- Dark Decision Matrix Panel -->
+          <div class="dark-panel controls-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-tag">INPUT MATRIX</span>
+                <h3>7 DECISION VARIABLES</h3>
+              </div>
+              <button type="button" class="ghost-light-btn" @click="resetDefaults()">Reset defaults</button>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label on-dark">AI Detection Accuracy of Improper Behavior</label>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accuracy === 'high' }" @click="state.accuracy = 'high'">High Accuracy</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accuracy === 'low' }" @click="state.accuracy = 'low'">Low Accuracy</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label on-dark">Content Governance</label>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.governance === 'legal' }" @click="state.governance = 'legal'">Legal Compliance</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.governance === 'platform' }" @click="state.governance = 'platform'">Platform-Based Rules</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.governance === 'government' }" @click="state.governance = 'government'">Government-Controlled</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label on-dark">SocMed Creator Accountability</label>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accountability === 'self' }" @click="state.accountability = 'self'">Self-Regulation</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accountability === 'platform' }" @click="state.accountability = 'platform'">Platform Enforcement</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accountability === 'legal' }" @click="state.accountability = 'legal'">Legal Accountability</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label on-dark">Enforcement Action</label>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.enforcement === 'removal' }" @click="state.enforcement = 'removal'">Removal &amp; Account Ban</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.enforcement === 'purgatory' }" @click="state.enforcement = 'purgatory'">Purgatory</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.enforcement === 'shadowban' }" @click="state.enforcement = 'shadowban'">Shadow Ban</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label on-dark">User Data Retention</label>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.retention === 'short' }" @click="state.retention = 'short'">Short Term</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.retention === 'long' }" @click="state.retention = 'long'">Long Term</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label on-dark">Social Media Content</label>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.content === 'facts' }" @click="state.content = 'facts'">Facts / Expertise-Based</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.content === 'misinfo' }" @click="state.content = 'misinfo'">User Misinformation</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.content === 'ai' }" @click="state.content = 'ai'">AI-Generated Content</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label on-dark">Fact-Checking Efforts</label>
+              <div class="segmented-row">
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.factCheck === 'expertise' }" @click="state.factCheck = 'expertise'">Expertise-Based</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.factCheck === 'crowdsourcing' }" @click="state.factCheck = 'crowdsourcing'">Crowdsourcing</button>
+                <button type="button" class="seg-btn dark-seg" :class="{ active: state.factCheck === 'none' }" @click="state.factCheck = 'none'">No Effort</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crisp Light Consequence Panel -->
+          <div class="light-panel consequences-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-tag teal-tag">LIVE OUTPUTS · 0–100</span>
+                <h3>5 CONSEQUENCE INDICATORS</h3>
+              </div>
+              <span class="rule-counter" x-text="activeRuleRows.length + ' rules active'"></span>
+            </div>
+
+            <div class="indicator-list">
+              <template x-for="item in indicators" :key="item.key">
+                <div class="indicator-card">
+                  <div class="indicator-meta">
+                    <div>
+                      <span class="indicator-name" x-text="item.name"></span>
+                      <span class="indicator-domain" x-text="item.domain"></span>
+                    </div>
+                    <div class="indicator-readout">
+                      <span class="delta-badge"
+                            :class="item.delta > 0 ? 'pos' : (item.delta < 0 ? 'neg' : 'zero')"
+                            x-text="(item.delta > 0 ? '+' : '') + item.delta"></span>
+                      <span class="score-value" x-text="item.score"></span>
+                    </div>
+                  </div>
+                  <div class="bar-track" role="progressbar" :aria-valuenow="item.score" aria-valuemin="0" aria-valuemax="100">
+                    <div class="bar-fill" :style="`width: ${item.score}%; background: ${item.barGradient};`"></div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Analytical Summary Grid -->
+        <div class="summary-bento">
+          <div class="summary-card light-summary">
+            <h3>WHY THE SCORES CHANGED</h3>
+            <ul>
+              <template x-for="(reason, idx) in summary.whyChanged" :key="idx">
+                <li x-text="reason"></li>
+              </template>
+            </ul>
+          </div>
+          <div class="summary-card teal-summary">
+            <h3>WHO GAINS, WHO LOSES</h3>
+            <ul>
+              <template x-for="(item, idx) in summary.whoGainsLoses" :key="idx">
+                <li x-text="item"></li>
+              </template>
+            </ul>
+          </div>
+          <div class="summary-card navy-summary">
+            <h3>THE TRADE-OFF</h3>
+            <p x-text="summary.tradeOff"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 3 — LIGHT HOW THE MODEL WORKS + DARK ASSUMPTIONS/PLACEHOLDERS
+    ====================================================================== -->
+    <section id="page-3" class="page-section light-band model-section" aria-labelledby="page-3-heading">
+      <div class="section-container">
+        <div class="section-meta-bar">
+          <span class="page-chip">PAGE 3 OF 4 · HOW THE MODEL WORKS</span>
+          <span class="section-hint">Interactive Rule Matrix &amp; Research Evidence</span>
+        </div>
+
+        <h2 id="page-3-heading" class="section-title">How the <span class="gradient-text">Model Works</span></h2>
+        <p class="section-subtitle">
+          Review the exact additive deltas triggered by your current selections, toggle all 11 research interaction rules, and inspect model assumptions and placeholder notes.
+        </p>
+
+        <div class="light-panel">
+          <div class="panel-top">
+            <div>
+              <span class="panel-tag teal-tag">RULE ENGINE</span>
+              <h3>ACTIVE RULES &amp; VARIABLE INTERACTIONS</h3>
+            </div>
+            <button type="button" class="btn-teal-outline small-btn" @click="showAllInteractions = !showAllInteractions" x-text="showAllInteractions ? 'Show active rules only' : 'Show all 11 interaction rules'"></button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="rules-table">
+              <thead>
+                <tr>
+                  <th>DECISION / INTERACTION</th>
+                  <th>PRIVACY</th>
+                  <th>TRUST</th>
+                  <th>SUSTAINABILITY</th>
+                  <th>FREE SPEECH</th>
+                  <th>DATA QUALITY</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="row in displayedRuleRows" :key="row.label">
+                  <tr>
+                    <td class="rule-label" x-text="row.label"></td>
+                    <td :class="cellClass(row.effects.privacy)" x-text="formatCell(row.effects.privacy)"></td>
+                    <td :class="cellClass(row.effects.trust)" x-text="formatCell(row.effects.trust)"></td>
+                    <td :class="cellClass(row.effects.sustainability)" x-text="formatCell(row.effects.sustainability)"></td>
+                    <td :class="cellClass(row.effects.speech)" x-text="formatCell(row.effects.speech)"></td>
+                    <td :class="cellClass(row.effects.quality)" x-text="formatCell(row.effects.quality)"></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split-cards-grid">
+          <div class="light-panel">
+            <span class="panel-tag teal-tag">EVIDENCE BASE</span>
+            <h3>Key Findings from IS 201 Research Notes</h3>
+            <ul class="clean-list">
+              <li><strong>Temporal Drift &amp; Model Collapse:</strong> Long-term archives face rapid temporal drift (Alkhalifa et al., 2023) and recursive training data degradation / model collapse (Shumailov et al., 2024), while prolonged retention increases compute and storage demands (Monserrate, 2022; Strubell et al., 2019) and implicates privacy minimization rules like RA No. 10173.</li>
+              <li><strong>Enforcement &amp; Due Process:</strong> Shadow banning hides posts covertly without explicit user notice (Gillespie, 2022; Chen &amp; Zaman, 2024; Jaidka et al., 2023), whereas Purgatory pairs timely response with human review, communication, and a path out of hold (Young, 2022) alongside human rights proportionality (Dias Oliva, 2020).</li>
+              <li><strong>Fact-Checking &amp; Context:</strong> Unchecked misinformation or synthetic content erodes feed quality, while expertise-based and crowdsourced verification add context and legitimacy alongside edge-case nuance (Huang, 2024; Drolsbach et al., 2024).</li>
+            </ul>
+          </div>
+
+          <div class="dark-panel">
+            <span class="panel-tag dark-chip-tag">ASSUMPTIONS &amp; PLACEHOLDERS</span>
+            <h3 class="on-dark">Model Assumptions &amp; Missing Details</h3>
+            <ul class="clean-list on-dark-list">
+              <li><strong>Baseline &amp; Bounds:</strong> All 5 consequence indicators start at <code>50</code> and clamp cleanly between <code>0</code> and <code>100</code>.</li>
+              <li><strong>[Placeholder — Base Single-Variable Weights]:</strong> Interaction rules and indicator mappings come from your IS 201 notes; single-variable base weights for governance, accountability, and accuracy tiers are editable placeholders in <code>app.js</code>.</li>
+              <li><strong>[Placeholder — Group Scope &amp; Caveats]:</strong> Add any extra context, platform scope, or rubric assumptions not present in the research notes here.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 4 — DARK REFERENCES + LIGHT AI USE & CONTRIBUTIONS PLACEHOLDERS
+    ====================================================================== -->
+    <section id="page-4" class="page-section dark-band refs-section" aria-labelledby="page-4-heading">
+      <div class="section-container">
+        <div class="section-meta-bar dark-meta">
+          <span class="page-chip dark-chip">PAGE 4 OF 4 · REFERENCES, AI USE &amp; CONTRIBUTIONS</span>
+          <span class="section-hint on-dark-muted">Academic Sources &amp; Team Transparency</span>
+        </div>
+
+        <h2 id="page-4-heading" class="section-title on-dark">References, <span class="gradient-text-light">AI Use</span> &amp; Contributions</h2>
+        <p class="section-subtitle on-dark-muted">
+          Complete bibliography from your IS 201 research notes paired with editable placeholders for AI tool declarations, member contributions, and walkthrough links.
+        </p>
+
+        <div class="split-cards-grid">
+          <div class="dark-panel">
+            <span class="panel-tag dark-chip-tag">BIBLIOGRAPHY</span>
+            <h3 class="on-dark">IS 201 Research Notes References</h3>
+            <ol class="ref-list on-dark-list">
+              <li>Alkhalifa, R., Kochkina, E., &amp; Zubiaga, A. (2023). Building for tomorrow: Assessing the temporal persistence of text classifiers. <em>Information Processing &amp; Management</em>, 60(2), 103200.</li>
+              <li>Dias Oliva, T. (2020). Content moderation technologies: Applying human rights standards to protect freedom of expression. <em>Human Rights Law Review</em>, 20(4), 607–640.</li>
+              <li>Drolsbach, C. P., Solovev, K., &amp; Pröllochs, N. (2024). Community notes increase trust in fact-checking on social media. <em>PNAS Nexus</em>, 3(7), pgae217.</li>
+              <li>Gillespie, T. (2022). Do not recommend? Reduction as a form of content moderation. <em>Social Media + Society</em>, 8(3).</li>
+              <li>Huang, T. (2024). Content moderation by LLM: From accuracy to legitimacy. <em>arXiv</em>.</li>
+              <li>Monserrate, S. G. (2022). The cloud is material: On the environmental impacts of computation and data storage. <em>MIT Case Studies in Social and Ethical Responsibilities of Computing</em>.</li>
+              <li>Republic Act No. 10173. (2012). <em>Data Privacy Act of 2012</em> (Philippines).</li>
+              <li>Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., &amp; Gal, Y. (2024). AI models collapse when trained on recursively generated data. <em>Nature</em>, 631(8022), 755–759.</li>
+              <li>Strubell, E., Ganesh, A., &amp; McCallum, A. (2019). Energy and policy considerations for deep learning in NLP. <em>ACL</em>, 3645–3650.</li>
+              <li>Young, G. K. (2022). How much is too much: The difficulties of social media content moderation. <em>Information &amp; Communications Technology Law</em>, 31(1), 1–16.</li>
+            </ol>
+          </div>
+
+          <div class="light-panel">
+            <span class="panel-tag teal-tag">TRANSPARENCY PLACEHOLDERS</span>
+            <h3>Declaration of AI Use &amp; Who Did What</h3>
+            <ul class="clean-list">
+              <li><strong>[Placeholder — Declaration of AI Use]:</strong> Document which AI tools were used, what tasks they assisted with (such as drafting layout code or organizing notes), and how your team verified every claim against your IS 201 sources.</li>
+              <li><strong>[Placeholder — Who Did What]:</strong> Map each team member's name to their exact responsibilities (research synthesis, rule logic, UI/palette design, testing, and presentation).</li>
+              <li><strong>[Placeholder — Video Walkthrough &amp; Slides]:</strong> Add links or timestamps for your group walkthrough recording and presentation materials here.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
