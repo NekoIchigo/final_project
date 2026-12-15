@@ -16,13 +16,14 @@ function onePagerApp() {
     showAllInteractions: false,
 
     teamInfo: {
-      groupName: '[Group Name Placeholder — Edit Me]',
-      courseSection: 'IS 201 · [Section Placeholder]',
+      groupName: '[Group Name Placeholder]',
+      courseSection: 'IS 201',
       members: [
-        { name: '[Member 1 Name Placeholder]', role: 'Research & Governance Synthesis' },
-        { name: '[Member 2 Name Placeholder]', role: 'Simulator Rules & Alpine.js State' },
-        { name: '[Member 3 Name Placeholder]', role: 'Poppins UI & Smooth Gradients' },
-        { name: '[Member 4 Name Placeholder]', role: 'Citations, AI Declaration & QA' }
+        { name: '[Member 1 Name Placeholder]', role: 'Role' },
+        { name: '[Member 2 Name Placeholder]', role: 'Role' },
+        { name: '[Member 3 Name Placeholder]', role: 'Role' },
+        { name: '[Member 4 Name Placeholder]', role: 'Role' },
+        { name: '[Member 4 Name Placeholder]', role: 'Role' }
       ]
     },
 
