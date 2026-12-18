@@ -17,11 +17,11 @@ function onePagerApp() {
       groupName: "Ethical Bytes",
       courseSection: "IS 201 — Computer Ethics",
       members: [
-        { name: "AMAN, Aldous John Reynold L.", role: "MIS" },
-        { name: "BELEN, Reydan John A.", role: "MIS" },
-        { name: "CRUZ, Diane J.", role: "MIS" },
-        { name: "DORIA, Paul Mark", role: "MIS" },
-        { name: "HANDOMON, Gera Mel", role: "MIS" },
+        { name: "AMAN, Aldous John Reynold L.", role: "Master of Information Systems" },
+        { name: "BELEN, Reydan John A.", role: "Master of Information Systems" },
+        { name: "CRUZ, Diane J.", role: "Master of Information Systems" },
+        { name: "DORIA, Paul Mark", role: "Master of Information Systems" },
+        { name: "HANDOMON, Gera Mel", role: "Master of Information Systems" },
       ],
     },
 

@@ -1,5 +1,3 @@
-/* Poppins Typography + Smooth Gradients across #211F32, #2A6482, #C2E7E4, #E6F4F3, #FAFBFB */
-
 :root {
   --navy: #211F32;
   --navy-deep: #181626;
@@ -971,4 +969,91 @@ code {
   padding: 1px 6px;
   border-radius: 5px;
   font-size: 0.8rem;
+}
+
+.reasoning-card--combined {
+  margin-top: 20px;
+  background: linear-gradient(155deg, #27243B 0%, #211F32 52%, #1D3547 100%);
+  border: 1px solid var(--border-dark);
+  border-top: 4px solid var(--teal-bright);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 14px 32px rgba(33, 31, 50, 0.18);
+}
+
+.reasoning-card-head {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(194, 231, 228, 0.16);
+}
+
+.reasoning-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .reasoning-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reasoning-col {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(42, 100, 130, 0.14) 100%);
+  border: 1px solid rgba(194, 231, 228, 0.16);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.reasoning-col-title {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mint);
+}
+
+.reasoning-col .clean-list li {
+  margin-bottom: 12px;
+}
+
+.reasoning-col .clean-list li:last-child {
+  margin-bottom: 0;
+}
+
+.dark-bento-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.names-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.roster-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; 
+  flex: 1;
+  justify-content: space-between; 
+}
+
+.roster-list li {
+  --item-py: 14px;
+  --item-px: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(42, 100, 130, 0.16) 100%);
+  border: 1px solid rgba(194, 231, 228, 0.15);
+  border-radius: 12px;
+  padding: var(--item-py) var(--item-px);
 }
