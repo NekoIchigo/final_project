@@ -16,6 +16,7 @@
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
   </head>
+
   <body x-data="onePagerApp()" @scroll.window="handleScroll()">
     <div class="scroll-progress-wrap" aria-hidden="true">
       <div
@@ -24,7 +25,6 @@
       ></div>
     </div>
 
-    <!-- Sticky Navigation Bar -->
     <header class="top-nav" aria-label="Primary one-page navigation">
       <div class="nav-inner">
         <a href="#page-1" class="brand-link" @click="activePage = 'page-1'">
@@ -286,7 +286,6 @@
           </p>
 
           <div class="simulator-grid">
-            <!-- Dark Decision Matrix Panel -->
             <div class="dark-panel controls-panel">
               <div class="panel-top">
                 <div>
@@ -325,24 +324,6 @@
                   </button>
                 </div>
               </div>
-
-              <!-- <div class="control-group">
-              <label class="group-label on-dark">Content Governance</label>
-              <div class="segmented-row">
-                <button type="button" class="seg-btn dark-seg" :class="{ active: state.governance === 'legal' }" @click="state.governance = 'legal'">Legal Compliance</button>
-                <button type="button" class="seg-btn dark-seg" :class="{ active: state.governance === 'platform' }" @click="state.governance = 'platform'">Platform-Based Rules</button>
-                <button type="button" class="seg-btn dark-seg" :class="{ active: state.governance === 'government' }" @click="state.governance = 'government'">Government-Controlled</button>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <label class="group-label on-dark">SocMed Creator Accountability</label>
-              <div class="segmented-row">
-                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accountability === 'self' }" @click="state.accountability = 'self'">Self-Regulation</button>
-                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accountability === 'platform' }" @click="state.accountability = 'platform'">Platform Enforcement</button>
-                <button type="button" class="seg-btn dark-seg" :class="{ active: state.accountability === 'legal' }" @click="state.accountability = 'legal'">Legal Accountability</button>
-              </div>
-            </div> -->
 
               <div class="control-group">
                 <label class="group-label on-dark">Enforcement Action</label>
@@ -457,7 +438,6 @@
               </div>
             </div>
 
-            <!-- Crisp Light Consequence Panel -->
             <div class="light-panel consequences-panel">
               <div class="panel-top">
                 <div>
@@ -508,7 +488,6 @@
             </div>
           </div>
 
-          <!-- 3-Column Analytical Summary Grid -->
           <div class="summary-bento">
             <div class="summary-card light-summary">
               <h3>WHY THE SCORES CHANGED</h3>
@@ -540,9 +519,6 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-         PAGE 3 — LIGHT HOW THE MODEL WORKS + DARK ASSUMPTIONS/PLACEHOLDERS
-    ====================================================================== -->
       <section
         id="page-3"
         class="page-section light-band model-section"
@@ -622,64 +598,92 @@
             </div>
           </div>
 
-          <div class="card">
-            <div class="dark-panel">
-              <!-- <span class="panel-tag dark-chip-tag"
-                >Decision &amp; Explanation</span
-              > -->
-              <h3 class="on-dark">Decision &amp; Explanation</h3>
-              <ul class="clean-list on-dark-list">
-                <li>
-                  <strong
-                    >AI Detection of Improper Behavior (Low Accuracy / High
-                    Accuracy):
-                  </strong>
-                  Regardless of accuracy level, the presence and continuous
-                  development of AI systems impose ongoing environmental costs.
-                  Research from Chouksey et al. (2026) and the National
-                  Education Association (2025) highlights that expanding AI
-                  models contributes to further environmental decline.
-                </li>
-                <li>
-                  <strong
-                    >Enforcement Action (Removal & Account Ban / Purgatory /
-                    Shadow Ban):
-                  </strong>
-                  Account removals and bans are used to curb improper behavior
-                  and protect vulnerable users such as minors, while shadow
-                  banning quietly hides content from other users' feeds. In
-                  contrast, Young (2022) proposes Purgatory as a temporary hold
-                  combining quick flagging with human review and user
-                  communication. Although all three approaches restrict
-                  expression to some degree, account bans and shadow bans hit
-                  freedom of speech more severely, whereas Purgatory lessens
-                  that impact because posts can still be cleared and restored.
-                </li>
-                <li>
-                  <strong
-                    >User Data Retention (Long Term / Short Term):
-                  </strong>
-                  Shorter data retention supports user privacy, while longer
-                  retention exposes users to greater privacy risks—especially
-                  given the vast volume of user-generated content, which makes
-                  it difficult to pinpoint what information may compromise
-                  privacy (Smith et al., 2012). Additionally, growing IT storage
-                  and capacity demands carry heavy environmental costs
-                  (Monserrate, 2022). As a result, keeping user data long term
-                  harms both privacy and environmental sustainability.
-                </li>
-              </ul>
+          <div
+            class="reasoning-card reasoning-card--combined"
+            aria-label="Variable interactions reasoning and evidence"
+          >
+            <div class="reasoning-card-head">
+              <span class="panel-tag dark-chip-tag">VARIABLE INTERACTIONS</span>
+              <h3 class="on-dark">Reasoning &amp; Evidence</h3>
             </div>
 
-            <!-- <div class="dark-panel">
-            <span class="panel-tag dark-chip-tag">ASSUMPTIONS &amp; PLACEHOLDERS</span>
-            <h3 class="on-dark">Model Assumptions &amp; Missing Details</h3>
-            <ul class="clean-list on-dark-list">
-              <li><strong>Baseline &amp; Bounds:</strong> All 5 consequence indicators start at <code>50</code> and clamp cleanly between <code>0</code> and <code>100</code>.</li>
-              <li><strong>[Placeholder — Base Single-Variable Weights]:</strong> Interaction rules and indicator mappings come from your IS 201 notes; single-variable base weights for governance, accountability, and accuracy tiers are editable placeholders in <code>app.js</code>.</li>
-              <li><strong>[Placeholder — Group Scope &amp; Caveats]:</strong> Add any extra context, platform scope, or rubric assumptions not present in the research notes here.</li>
-            </ul>
-          </div> -->
+            <div class="reasoning-cols">
+              <div class="reasoning-col">
+                <h4 class="reasoning-col-title">
+                  Retention, Enforcement &amp; Speech
+                </h4>
+                <ul class="clean-list on-dark-list">
+                  <li>
+                    <strong
+                      >User Data Retention | AI Detection Accuracy of Improper
+                      Behavior:</strong
+                    >
+                    Retaining social media data long term can backfire because
+                    rapid language shifts make older posts contextually outdated
+                    and lower classifier accuracy over time. Storing large
+                    archives of flagged or AI-generated content also risks
+                    polluting future training sets, triggering recursive model
+                    collapse, and conflicting with the proportionality and
+                    retention limits of the Data Privacy Act of 2012 (RA No.
+                    10173).
+                  </li>
+                  <li>
+                    <strong>Enforcement Action | User Data Retention:</strong>
+                    Shadowbanning hides posts without notifying users, making
+                    algorithmic suppression hard to spot or appeal. Keeping
+                    long-term behavioral profiles for these reductions compounds
+                    invasive retention with unaccountable moderation, whereas
+                    temporary Purgatory holds paired with short-term deletion
+                    better uphold due process and data minimization.
+                  </li>
+                  <li>
+                    <strong>Enforcement Action | Social Media Content:</strong>
+                    Content restrictions must meet strict necessity and
+                    proportionality standards so they do not unduly infringe on
+                    freedom of expression. Removing or shadow-banning credible,
+                    expert posts erases valuable public knowledge, whereas
+                    temporary Purgatory holds help prevent irreversible loss of
+                    legitimate speech.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="reasoning-col">
+                <h4 class="reasoning-col-title">
+                  Fact-Checking, Accuracy &amp; Shadow Bans
+                </h4>
+                <ul class="clean-list on-dark-list">
+                  <li>
+                    <strong>SocMed Content | Fact-Checking Efforts:</strong>
+                    Unchecked AI-generated content and misinformation quickly
+                    degrade online information ecosystems. Expert-backed
+                    auditing and rigorous verification help rebuild credibility,
+                    but keeping large-scale automated screening running
+                    continuously carries heavy energy costs.
+                  </li>
+                  <li>
+                    <strong
+                      >AI Detection Accuracy of Improper Behavior |
+                      Fact-Checking Efforts:</strong
+                    >
+                    High classification accuracy cannot reliably handle edge
+                    cases like satire, dissent, or reclaimed language on its
+                    own. Without human or community checks that offer clear
+                    explanations and appeals, purely automated moderation feels
+                    rigid, unaccountable, and procedurally unfair.
+                  </li>
+                  <li>
+                    <strong>Enforcement Action | Fact-checking efforts:</strong>
+                    Shadow banning can shape user opinions on a platform, and
+                    evidence from Twitter shows bot-like accounts are more
+                    likely to face it than verified ones. When platforms
+                    selectively shadow ban users they deem worthy, it can
+                    increase data noise and distort patterns extracted from the
+                    platform.
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -712,32 +716,211 @@
           <div class="split-cards-grid">
             <div class="dark-panel">
               <span class="panel-tag dark-chip-tag">BIBLIOGRAPHY</span>
-              <h3 class="on-dark">IS 201 Research Notes References</h3>
+              <h3 class="on-dark">IS 201 Final Project References</h3>
               <ol class="ref-list on-dark-list">
+                <li>
+                  Ahmed, K. M. (2025, January). Mitigating Misinformation in
+                  User-Generated Discourse. In
+                  <em
+                    >Companion Proceedings of the 2025 ACM International
+                    Conference on Supporting Group Work</em
+                  >
+                  (pp. 134–136).
+                </li>
                 <li>
                   Alkhalifa, R., Kochkina, E., &amp; Zubiaga, A. (2023).
                   Building for tomorrow: Assessing the temporal persistence of
                   text classifiers.
                   <em>Information Processing &amp; Management</em>, 60(2),
-                  103200.
+                  Article 103200.
+                  <a
+                    href="https://doi.org/10.1016/j.ipm.2022.103200"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1016/j.ipm.2022.103200</a
+                  >
+                </li>
+                <li>
+                  Anjelia, L. O., Mulyana, D., &amp; Suminar, J. R. (2024). The
+                  role of Indonesian doctors as content creators in fighting
+                  health hoaxes, myths, and stigma on social media.
+                  <em>Jurnal Komunikasi Indonesia</em>, 13(2), 11–23.
+                </li>
+                <li>
+                  Backholm, K., Ruohonen, H., &amp; Strandberg, K. (2024).
+                  Online discussion threads as promotors of citizen democracy:
+                  current opportunities and challenges for small-and
+                  medium-sized media organisations in Finland.
+                  <em>Nordicom Review</em>, 45(s1), 173–192.
+                </li>
+                <li>
+                  Brandtzaeg, P. B., Alvestad, S. S., Kunst, J. R., &amp;
+                  Følstad, A. (2026). Professional and community-based
+                  fact-checking show different strengths, but neither performs
+                  strongly across trust, scalability, and impact.
+                  <em>Harvard Kennedy School Misinformation Review</em>.
+                </li>
+                <li>
+                  Brandtzaeg, P. B., Følstad, A., &amp; Chaparro Domínguez, M.
+                  Á. (2018). How journalists and social media users perceive
+                  online fact-checking and verification services.
+                  <em>Journalism Practice</em>, 12(9), 1109–1129.
+                </li>
+                <li>
+                  Chen, Y. S., &amp; Zaman, T. (2024). Shaping opinions in
+                  social networks with shadow banning. <em>PLOS ONE</em>, 19(3),
+                  e0299977.
+                </li>
+                <li>
+                  Chin, J., Chin, C. L., Panday, S., Ghazanfari, A., Jagadeesan,
+                  G., Wang, Z., Ontengco, A., Chang, A., Liu, B., Schwartz, A.,
+                  &amp; Caskey, R. (2020, September). Tracking the human
+                  papillomavirus vaccine risk misinformation: an explorative
+                  study to examine how the misinformation has spread in
+                  user-generated content. In
+                  <em
+                    >Proceedings of the International Symposium on Human Factors
+                    and Ergonomics in Health Care</em
+                  >
+                  (Vol. 9, No. 1, pp. 312–316). Sage CA: Los Angeles, CA: SAGE
+                  Publications.
+                </li>
+                <li>
+                  Chouksey, A., Rajan, A. K., Gurjar, V., Tiwari, R., &amp;
+                  Mishra, P. K. (2026). The green paradox: The climate,
+                  environmental, and sustainability implications of artificial
+                  intelligence.
+                  <em>Global Environmental Change Advances</em>, 6, 100029.
+                </li>
+                <li>
+                  Data Privacy Act of 2012, Rep. Act No. 10173, § 1 et seq.,
+                  (July 25, 2011) (Phil.).
+                  <a
+                    href="https://privacy.gov.ph/data-privacy-act/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://privacy.gov.ph/data-privacy-act/</a
+                  >
                 </li>
                 <li>
                   Dias Oliva, T. (2020). Content moderation technologies:
                   Applying human rights standards to protect freedom of
-                  expression. <em>Human Rights Law Review</em>, 20(4), 607–640.
+                  expression.
+                  <em>Human Rights Law Review</em>, 20(4), 607–640.
+                  <a
+                    href="https://doi.org/10.1093/hrlr/ngaa032"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1093/hrlr/ngaa032</a
+                  >
                 </li>
                 <li>
                   Drolsbach, C. P., Solovev, K., &amp; Pröllochs, N. (2024).
                   Community notes increase trust in fact-checking on social
-                  media. <em>PNAS Nexus</em>, 3(7), pgae217.
+                  media. <em>PNAS Nexus</em>, 3(7), Article pgae217.
+                  <a
+                    href="https://doi.org/10.1093/pnasnexus/pgae217"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1093/pnasnexus/pgae217</a
+                  >
+                </li>
+                <li>
+                  Espina Mairal, S., Bustos, F., Solovey, G., &amp; Navajas, J.
+                  (2024). Interactive crowdsourcing to fact-check politicians.
+                  <em>Journal of Experimental Psychology: Applied</em>, 30(1),
+                  3.
                 </li>
                 <li>
                   Gillespie, T. (2022). Do not recommend? Reduction as a form of
                   content moderation. <em>Social Media + Society</em>, 8(3).
+                  <a
+                    href="https://doi.org/10.1177/20563051221117552"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1177/20563051221117552</a
+                  >
+                </li>
+                <li>
+                  Gondwe, G. (2025). Can AI outsmart fake news? Detecting
+                  misinformation with AI models in real-time.
+                  <em>Emerging Media</em>, 3(2), 252–274.
+                </li>
+                <li>
+                  Hitz, J. (2014). Removing Disfavored Faces from Facebook: The
+                  Freedom of Speech Implications of Banning Sex Offenders from
+                  Social Media.
+                  <em>Ind. LJ</em>, 89, 1327.
+                </li>
+                <li>
+                  Hua, Y., Niu, S., Cai, J., Chilton, L. B., Heuer, H., &amp;
+                  Wohn, D. Y. (2024, May). Generative AI in user-generated
+                  content. In
+                  <em
+                    >Extended Abstracts of the CHI Conference on Human Factors
+                    in Computing Systems</em
+                  >
+                  (pp. 1–7).
                 </li>
                 <li>
                   Huang, T. (2024). Content moderation by LLM: From accuracy to
-                  legitimacy. <em>arXiv</em>.
+                  legitimacy.
+                  <em>arXiv</em>.
+                  <a
+                    href="https://doi.org/10.48550/arXiv.2409.03219"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.48550/arXiv.2409.03219</a
+                  >
+                </li>
+                <li>
+                  Imran, M., &amp; Ahmad, A. (2023). Enhancing data quality to
+                  mine credible patterns.
+                  <em>Journal of Information Science</em>, 49(2), 544–564.
+                </li>
+                <li>
+                  J. Fatt, S., &amp; Fardouly, J. (2025). Debate: Social media
+                  in children and young people–time for a ban? Weighing up the
+                  implications and limitations of age-based social media
+                  restrictions.
+                  <em>Child and Adolescent Mental Health</em>, 30(4), 414–415.
+                </li>
+                <li>
+                  Jaidka, K., Mukerjee, S., &amp; Lelkes, Y. (2023). Silenced on
+                  social media: the gatekeeping functions of shadowbans in the
+                  American Twitterverse. <em>Journal of Communication</em>,
+                  73(2), 163–178.
+                </li>
+                <li>
+                  Khatiwada, P., Ciuba, A., Nayak, A., Gautam, A., &amp;
+                  Mauriello, M. L. (2025). Regulating Social Media: Surveying
+                  the Impact of Nepali Government's TikTok Ban.
+                  <em>Proceedings of the ACM on Human-Computer Interaction</em>,
+                  9(7), 1–33.
+                </li>
+                <li>
+                  Liao, Q. V., Wagner, C., Pirolli, P., &amp; Fu, W. T. (2012,
+                  May). Understanding experts' and novices' expertise judgment
+                  of twitter users. In
+                  <em
+                    >Proceedings of the SIGCHI Conference on Human Factors in
+                    Computing Systems</em
+                  >
+                  (pp. 2461–2464).
+                </li>
+                <li>
+                  Lloyd, T., Reagle, J., &amp; Naaman, M. (2025). 'There Has To
+                  Be a Lot That We're Missing': Moderating AI-Generated Content
+                  on Reddit.
+                  <em>Proceedings of the ACM on Human-Computer Interaction</em>,
+                  9(7), 1–24.
+                </li>
+                <li>
+                  Micallef, N., Armacost, V., Memon, N., &amp; Patil, S. (2022).
+                  True or false: Studying the work practices of professional
+                  fact-checkers.
+                  <em>Proceedings of the ACM on Human-Computer Interaction</em>,
+                  6(CSCW1), 1–44.
                 </li>
                 <li>
                   Monserrate, S. G. (2022). The cloud is material: On the
@@ -746,27 +929,102 @@
                     >MIT Case Studies in Social and Ethical Responsibilities of
                     Computing</em
                   >.
+                  <a
+                    href="https://doi.org/10.21428/2c646de5.031d4553"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.21428/2c646de5.031d4553</a
+                  >
                 </li>
                 <li>
-                  Republic Act No. 10173. (2012).
-                  <em>Data Privacy Act of 2012</em> (Philippines).
+                  National Education Association. (2025, June 20). Environmental
+                  impact of AI.
+                  <a
+                    href="https://www.nea.org/professional-excellence/student-engagement/tools-tips/environmental-impact-ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://www.nea.org/professional-excellence/student-engagement/tools-tips/environmental-impact-ai</a
+                  >
+                </li>
+                <li>
+                  Panizza, F., Ronzani, P., Morisseau, T., Mattavelli, S., &amp;
+                  Martini, C. (2023). How do online users respond to
+                  crowdsourced fact-checking?.
+                  <em>Humanities and Social Sciences Communications</em>, 10(1),
+                  867.
+                </li>
+                <li>
+                  Saleous, H., Gergely, M., &amp; Shuaib, K. (2025). Exploring
+                  NLP-Based Solutions to Social Media Moderation Challenges.
+                  <em>Human Behavior and Emerging Technologies</em>, 2025(1),
+                  9436490.
+                </li>
+                <li>
+                  Saridou, T., Maniou, T., &amp; Veglis, A. (2020).
+                  Misinformation and User-Generated content: Applying
+                  participatory journalism practices in fact-checking. In
+                  <em>Human Computer Interaction and Emerging Technologies</em>.
+                  Cardiff University Press.
                 </li>
                 <li>
                   Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N.,
                   Anderson, R., &amp; Gal, Y. (2024). AI models collapse when
                   trained on recursively generated data. <em>Nature</em>,
                   631(8022), 755–759.
+                  <a
+                    href="https://doi.org/10.1038/s41586-024-07566-y"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1038/s41586-024-07566-y</a
+                  >
+                </li>
+                <li>
+                  Smith, M., Szongott, C., Henne, B., &amp; Von Voigt, G. (2012,
+                  June). Big data privacy issues in public social media. In
+                  <em
+                    >2012 6th IEEE international conference on digital
+                    ecosystems and technologies (DEST)</em
+                  >
+                  (pp. 1–6). IEEE.
                 </li>
                 <li>
                   Strubell, E., Ganesh, A., &amp; McCallum, A. (2019). Energy
-                  and policy considerations for deep learning in NLP.
-                  <em>ACL</em>, 3645–3650.
+                  and policy considerations for deep learning in NLP. In
+                  <em
+                    >Proceedings of the 57th Annual Meeting of the Association
+                    for Computational Linguistics</em
+                  >
+                  (pp. 3645–3650). Association for Computational Linguistics.
+                  <a
+                    href="https://doi.org/10.18653/v1/P19-1355"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.18653/v1/P19-1355</a
+                  >
+                </li>
+                <li>
+                  Uutela, E., Pöyry, E., Laaksonen, S. M., &amp; Jauho, M.
+                  (2026). Experts’ boundary work on social media: Doctors on
+                  Instagram.
+                  <em>Public Understanding of Science</em>, 09636625261450028.
+                </li>
+                <li>
+                  Vu, C. P., &amp; Saling, L. L. (2026). Trust the crowd:
+                  Crowdsourced fact-checking is as effective at reducing
+                  confidence in misinformation as expert fact-checking.
+                  <em>PLOS ONE</em>, 21(5), e0348291.
                 </li>
                 <li>
                   Young, G. K. (2022). How much is too much: The difficulties of
                   social media content moderation.
                   <em>Information &amp; Communications Technology Law</em>,
                   31(1), 1–16.
+                  <a
+                    href="https://doi.org/10.1080/13600834.2021.1905593"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://doi.org/10.1080/13600834.2021.1905593</a
+                  >
                 </li>
               </ol>
             </div>
